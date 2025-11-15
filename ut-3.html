@@ -1,0 +1,259 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Shaw's Midnight Bazaar Eats - The Carnival of Flavours</title>
+<style>
+/* --- GLOBAL STYLES --- */
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Playful font */
+    background-color: #000; /* Pure black background for "night" */
+    background-image: url('https://images.unsplash.com/photo-1542435503-9118c7280aa3?ixlib=rb-4.0.3&w=1920&q=80'); /* Dark street food ambiance */
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #f7e0a2; /* Soft gold/cream for main text */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    margin: 0;
+    padding: 0;
+}
+
+/* --- HEADINGS --- */
+h2 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 70px; /* Bigger, bolder title */
+    color: #ffcc00; /* Dazzling gold */
+    text-shadow: 4px 4px 8px #ff4500, 0 0 15px #ff0000; /* Fiery glow */
+    letter-spacing: 5px;
+    padding: 30px 20px 10px;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    animation: neon-flicker 1.5s infinite alternate; /* Neon flicker effect */
+    background: linear-gradient(45deg, #ffcc00, #ff0000, #ffcc00); /* Gradient for extra pop */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@keyframes neon-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { text-shadow: 4px 4px 8px #ff4500, 0 0 15px #ff0000; }
+    20%, 24%, 55% { text-shadow: none; }
+}
+
+h3 {
+    font-family: 'Bangers', cursive; /* Comic-style font */
+    font-size: 35px;
+    color: #00ff00; /* Bright neon green */
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00; /* Intense glow */
+    border-bottom: 3px dashed #ffcc00;
+    padding-bottom: 10px;
+    margin-top: 40px;
+    animation: pulse-glow 2s infinite alternate; /* Gentle glow pulse */
+}
+@keyframes pulse-glow {
+    from { text-shadow: 0 0 10px #00ff00; }
+    to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+}
+
+/* --- LIST ITEMS --- */
+ol, ul, li {
+    font-family: 'Fredoka One', cursive; /* Rounded, friendly font */
+    font-size: 22px;
+    color: #f0f8ff; /* Almost white for clarity */
+    line-height: 1.8;
+    margin-bottom: 10px;
+    padding-left: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+li::marker { /* Styling for list bullets/numbers */
+    color: #ffcc00; /* Gold marker */
+    font-size: 1.2em;
+}
+
+dt {
+    font-family: 'Press Start 2P', cursive; /* Pixel-art/retro font for key info */
+    font-size: 26px;
+    color: #ff00ff; /* Vibrant magenta */
+    text-shadow: 0 0 8px #ff00ff, 0 0 15px #ff00ff;
+    margin-top: 25px;
+    text-transform: uppercase;
+}
+dd {
+    font-family: 'Open Sans', sans-serif;
+    color: #c0c0c0;
+    margin-left: 30px;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+/* --- TABLE STYLES: The Grand Stall --- */
+table {
+    margin: 50px auto;
+    width: 95%;
+    max-width: 1400px;
+    border: 8px ridge #ffcc00; /* Ornate, gold ridge border */
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 25px; /* More pronounced rounded corners */
+    overflow: hidden;
+    background-color: rgba(10, 0, 20, 0.95); /* Very dark, opaque background */
+    box-shadow: 0 0 50px rgba(255, 204, 0, 0.7); /* Stronger gold glow */
+    animation: table-entry 2s ease-out; /* Animation on load */
+}
+@keyframes table-entry {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+th {
+    background-color: #ff4500; /* Fiery orange header */
+    background-image: linear-gradient(to right, #ff0000, #ff4500, #ffcc00); /* Gradient header */
+    color: #fff !important;
+    font-size: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    border-bottom: 5px solid #ffcc00;
+}
+td {
+    padding: 25px 20px;
+    border: 1px dotted rgba(255, 255, 255, 0.2); /* Subtle dotted lines */
+    vertical-align: top;
+    background-color: rgba(0, 0, 0, 0.7); /* Slightly lighter inner background */
+}
+
+/* --- PRICE LIST --- */
+.price-list li {
+    font-family: 'Orbitron', sans-serif; /* Futuristic font for prices */
+    color: #00ff00; /* Neon green for prices */
+    font-size: 24px;
+    text-align: right;
+    padding-right: 30px;
+    text-shadow: 0 0 8px #00ff00, 0 0 15px #00ff00;
+}
+</style>
+</head>
+<body>
+<center>
+    <h2 style="font-size: 65px;">
+        <b><i>SHAW'S MIDNIGHT BAZAAR EATS</i></b> 🌙✨
+    </h2>
+    <p style="font-family: 'Sigmar One', cursive; font-size: 28px; color:#ffcc00; text-shadow: 2px 2px 5px black;">
+        Step Right Up! Experience the Carnival of Flavours!
+    </p>
+</center>
+
+<table border="0" cellpadding="0" cellspacing="0">
+<tr>
+    <th style="border-radius: 20px 0 0 0;">The Grand Flavour Parade</th>
+    <th style="border-radius: 0 20px 0 0;">The Bazaar Price (₹)</th>
+</tr>
+
+<tr>
+    <td>
+        <h3>THIRST QUENCHERS & CAFFEINE KICKS ☕</h3>
+        <ul style="list-style-type: '🌟 ';"> <li>*The Kadak Masala Chai* (Ginger-Cardamom Brew)</li> 
+            <li>"South Block" Filter Kaapi** (Authentic Madras Style)</li> 
+            <li>*Doodh Soda* (A Pakistani/Punjabi Street Classic)</li> 
+            <li>*Kesar Badam Milk* (Saffron & Almond Rich)</li>
+            <li>*Spicy Jal Jeera* (Refreshing Cumin Drink)</li>
+            <li>*Thandai* (Nuts and Spices Cooling Drink)</li>
+            <li>*Cold Cocoa Crush* (Thick Hot Chocolate on Ice)</li> 
+            <li>*Aam Panna* (Tangy Raw Mango Drink)</li>
+            <li>*Cutting Chai* (Small, Strong Street Tea)</li> 
+            <li>*Rasmalaai Milkshake* (Sweet Dessert Shake)</li>
+        </ul>
+    </td>
+    <td>
+        <h3>&nbsp;</h3>
+        <ul class="price-list" style="list-style-type:none;">
+            <li>₹ 40</li> <li>₹ 50</li> 
+            <li>₹ 90</li> <li>₹ 120</li>
+            <li>₹ 75</li> <li>₹ 150</li>
+            <li>₹ 140</li> <li>₹ 60</li>
+            <li>₹ 25</li> <li>₹ 180</li>
+        </ul>
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <h3>TIFFIN BOX CLASSICS 🥥</h3>
+        <ol style="list-style-type: upper-roman;">
+            <li>*The Golden Crispy Plain Dosa</li> <li>Karampodi Idli Fry* (Spicy Gunpowder Coating)</li> 
+            <li>*Mysore Masala Dosa* (Red Chutney Layer)</li> <li>*Chettinad Onion Uttapam*</li> 
+            <li>*Ghee Podi Uttapam</li> <li>Mini Idli Sambar Platter* (10 pcs)</li> 
+            <li>*Medu Vada (2pcs)* served with Coconut Chutney</li> <li>*Rava Onion Dosa* (Crispy Semolina)</li>
+            <li>*Ghee Pongal* (Pepper and Cumin)</li> <li>*Podi Roast Dosa* (The Spice Lover's Choice)</li> 
+            <li>*Upma with Peanuts</li> <li>Sweet Paniyaram (4pcs)*</li> 
+            <li>*Aapam (2pcs) with Stew</li> <li>Lemon Rice* (Tempered with Curry Leaves)</li>
+            <li>*Curd Rice* (The Cooling Finish)</li>
+        </ol>
+    </td>
+    <td>
+        <h3>&nbsp;</h3>
+        <ul class="price-list" style="list-style-type:none;">
+            <li>₹ 75</li> <li>₹ 95</li> 
+            <li>₹ 110</li> <li>₹ 125</li>
+            <li>₹ 135</li> <li>₹ 140</li>
+            <li>₹ 70</li> <li>₹ 105</li>
+            <li>₹ 85</li> <li>₹ 120</li>
+            <li>₹ 75</li> <li>₹ 80</li>
+            <li>₹ 160</li> <li>₹ 90</li>
+            <li>₹ 90</li>
+        </ul>
+    </td>
+</tr>
+
+<tr>
+    <td>
+        <h3>CHAAT & MAIN COURSE MANIA 🥟</h3>
+        <ul style="list-style-type: '🎉 ';"> <li>*Amritsari Kulcha Chole</li> <li>Lucknowi Veg Biryani* (Served with Raita)</li>
+            <li>*Paneer Tikka Masala* (Rich Gravy)</li> <li>*Dal Tadka with Garlic Naan*</li>
+            <li>*Tandoori Butter Roti* (Crispy & Flaky)</li> <li>*Bhature with Pindi Chole*</li> 
+            <li>*Pav Bhaji Volcano* (Extra Butter)</li> <li>*Vada Pav Fireball* (With Lasun Chutney)</li>
+            <li>*Mumbai Dabeli* (Sweet & Spicy Burger)</li> <li>*Samosa Chaat* (Crushed Samosas)</li>
+            <li>*Aloo Tikki Chaat* (Crispy Potato Patties)</li> <li>*Pani Puri (8 shots)* (Unlimited Spicy Water)</li>
+            <li>*Bhel Puri (Dry)* (Puffed Rice Snack)</li> <li>*Kathi Roll (Paneer)* (Street Wrap)</li>
+            <li>*Momos (Veg Steamed)* (6 pcs)</li> <li>*Hakka Noodles (Veg)* (Street Style)</li>
+            <li>*Chilli Paneer (Dry)* (Indo-Chinese)</li> <li>*Gulab Jamun with Rabri (2 pcs)*</li>
+            <li>*Shahi Tukda* (Royal Bread Dessert)</li> <li>*Gajar ka Halwa* (Seasonal Carrot Dessert)</li>
+            <li>*Falooda Kulfi* (Layers of Ice Cream & Syrup)</li> <li>*Kashmiri Dum Aloo*</li>
+            <li>*Malai Kofta* (Creamy Vegetable Balls)</li> <li>*Veg Kebab Platter (6 pcs)*</li>
+            <li>*Crispy Chilli Potatoes* (Snack)</li>
+        </ul>
+    </td>
+    <td>
+        <h3>&nbsp;</h3>
+        <ul class="price-list" style="list-style-type:none;">
+            <li>₹ 180</li> <li>₹ 290</li>
+            <li>₹ 260</li> <li>₹ 200</li>
+            <li>₹ 45</li> <li>₹ 170</li>
+            <li>₹ 150</li> <li>₹ 80</li>
+            <li>₹ 90</li> <li>₹ 100</li>
+            <li>₹ 110</li> <li>₹ 80</li>
+            <li>₹ 95</li> <li>₹ 160</li>
+            <li>₹ 130</li> <li>₹ 170</li>
+            <li>₹ 220</li> <li>₹ 100</li>
+            <li>₹ 130</li> <li>₹ 140</li>
+            <li>₹ 150</li> <li>₹ 230</li>
+            <li>₹ 250</li> <li>₹ 210</li>
+            <li>₹ 180</li>
+        </ul>
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2" style="padding: 35px; border-radius: 0 0 20px 20px;">
+        <dl>
+            <dt>The Bazaar Vibe 🎶</dt>
+            <dd>Every dish is an explosion of authentic flavours, crafted to transport you straight to the bustling, aromatic streets of India!</dd>
+            <dt>Spice Warning 🔥</dt>
+            <dd>Our "Fireball" and "Spicy Gunpowder" items are for the brave! Request mild spice if your taste buds prefer a gentle dance.</dd>
+            <dt>Midnight Special 🤫</dt>
+            <dd>Shhh... Ask about our rotating "Chef's Late Night Secret" - a mystery delight available only after 11 PM!</dd>
+        </dl>
+    </td>
+</tr>
+</table>
+</body>
+</html>
