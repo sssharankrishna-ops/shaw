@@ -1,0 +1,418 @@
+<!--
+E-Commerce Portal Prototype - Single-file web app
+File: index.html
+
+Features included:
+1. Top navigation (Home, Products, Contact Us, About Us)
+2. User Registration & Login with client-side validation (stored in localStorage)
+3. Orders list, Wishlist, Comments & Reviews, Customer Care and Reporting options
+
+How to run locally:
+1. Save this file as index.html
+2. Open index.html in any modern browser (Chrome, Firefox, Edge)
+
+How to upload to GitHub (from a folder containing this index.html):
+$ git init
+$ git add index.html
+$ git commit -m "Add e-commerce prototype"
+$ gh repo create your-username/ecommerce-prototype --public --source=. --remote=origin
+(or create a repo via github.com and then run:)
+$ git remote add origin https://github.com/<your-username>/<repo>.git
+$ git branch -M main
+$ git push -u origin main
+
+Notes:
+- This is a frontend-only demo using localStorage to persist data per-browser.
+- You can extend it with a backend (Node/Express + DB) and connect via fetch/AJAX.
+
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Commerce Portal Prototype</title>
+  <style>
+    /* Basic reset and layout */
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:#eef1f7;color:#222}
+    header{background:white;box-shadow:0 2px 8px rgba(0,0,0,0.06);padding:15px 25px;border-radius:0 0 12px 12px}
+    nav a{margin:0 14px;text-decoration:none;color:#333;font-weight:500;transition:0.3s}
+    nav a:hover{color:var(--accent)}
+    .card{background:white;border-radius:14px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+    .product{border:1px solid #e6e6e6;border-radius:10px;padding:12px;transition:0.3s;cursor:pointer;background:white}
+    .product:hover{transform:translateY(-4px);box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+    .product button{border-radius:8px;font-weight:600}
+    :root{--accent:#0b69ff;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:#f4f6fb;color:#222}
+    header{background:white;box-shadow:0 2px 6px rgba(15,15,20,0.05);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;color:var(--accent)}
+    nav a{margin:0 10px;text-decoration:none;color:#333}
+    main{padding:20px;max-width:1100px;margin:18px auto}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    .card{background:white;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(12,12,20,0.04)}
+    h2{margin-top:0}
+
+    /* Products */
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .product{border:1px solid #eee;border-radius:8px;padding:10px}
+    .product img{width:100%;height:140px;object-fit:cover;border-radius:6px}
+    .product button{margin-top:8px;padding:8px 10px;border:0;background:var(--accent);color:white;border-radius:6px;cursor:pointer}
+
+    /* Forms */
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{padding:10px 12px;border-radius:6px;border:0;cursor:pointer}
+    .btn.secondary{background:#eee}
+
+    /* Lists */
+    ul{padding-left:18px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:30px;text-align:center;color:var(--muted);padding:20px}
+
+    /* Responsive */
+    @media (max-width:900px){.grid{grid-template-columns:1fr} .products{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+    .error{color:#b92525;font-size:13px;margin-top:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ShopEase</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#about">About Us</a>
+      <a href="#auth" id="authLink">Register / Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="home" class="card">
+      <h1>Welcome to Sharan Smart Market </h1>
+      <p class="small">This is a frontend-only prototype demonstrating navigation, form validation, orders, wishlist, comments, customer care and reporting options. Try registering a user and interacting with products.</p>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <section>
+        <div id="products" class="card">
+          <h2>Products</h2>
+          <div class="products" id="productList">
+            <!-- dynamically filled -->
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>Comments & Reviews</h2>
+          <div id="reviewsList" style="margin-bottom:8px"></div>
+          <form id="reviewForm">
+            <label for="reviewText">Write a review</label>
+            <textarea id="reviewText" rows="3" placeholder="Share your experience..." required></textarea>
+            <div style="margin-top:8px" class="actions">
+              <button class="btn" type="submit">Submit Review</button>
+              <div class="small" id="reviewError"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <aside>
+        <div id="auth" class="card">
+          <h2>User Registration</h2>
+          <form id="regForm">
+            <label for="name">Full Name</label>
+            <input id="name" required />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+
+            <label for="phone">Phone</label>
+            <input id="phone" placeholder="10 digit" required />
+
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Min 8 characters" required />
+
+            <div style="margin-top:10px" class="actions">
+              <button class="btn" type="submit">Register</button>
+              <button class="btn secondary" id="showLogin" type="button">Login</button>
+            </div>
+            <div id="regError" class="error"></div>
+            <div id="regSuccess" class="small" style="color:green;margin-top:6px"></div>
+          </form>
+
+          <hr style="margin:12px 0" />
+
+          <h2>Login</h2>
+          <form id="loginForm">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required />
+
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" required />
+
+            <div style="margin-top:10px" class="actions">
+              <button class="btn" type="submit">Login</button>
+              <button class="btn secondary" id="logoutBtn" type="button" style="display:none">Logout</button>
+            </div>
+            <div id="loginError" class="error"></div>
+            <div id="loginSuccess" class="small" style="color:green;margin-top:6px"></div>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>Your Lists</h2>
+          <div style="display:flex;gap:8px;flex-direction:column">
+            <div>
+              <h3 style="margin:8px 0 6px">Wishlist</h3>
+              <div id="wishlist"></div>
+            </div>
+            <div>
+              <h3 style="margin:8px 0 6px">Orders</h3>
+              <div id="orders"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>Customer Care & Reporting</h2>
+          <form id="careForm">
+            <label for="issueType">Issue Type</label>
+            <select id="issueType">
+              <option>Order issue</option>
+              <option>Payment problem</option>
+              <option>Product quality</option>
+              <option>Other</option>
+            </select>
+            <label for="issueDesc">Description</label>
+            <textarea id="issueDesc" rows="3"></textarea>
+            <div style="margin-top:8px" class="actions">
+              <button class="btn" type="submit">Send</button>
+            </div>
+            <div id="careMsg" class="small" style="color:green;margin-top:6px"></div>
+          </form>
+
+          <hr style="margin:12px 0" />
+          <h3>Report an item</h3>
+          <form id="reportForm">
+            <label for="reportId">Product ID</label>
+            <input id="reportId" placeholder="e.g. prod-2" />
+            <label for="reportReason">Reason</label>
+            <input id="reportReason" />
+            <div style="margin-top:8px" class="actions">
+              <button class="btn secondary" id="reportBtn" type="button">Report</button>
+            </div>
+            <div id="reportMsg" class="small" style="color:green;margin-top:6px"></div>
+          </form>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Prototype for E-Commerce Portal — features: navigation, validation, orders, wishlist, reviews, support & reporting.
+    </footer>
+  </main>
+
+  <script>
+    /************* Sample Data *************/
+    const initialProducts = [
+      { id: 'prod-1', title: 'Wireless Headphones', price: 1299, img: 'https://picsum.photos/seed/p1/400/300' },
+      { id: 'prod-2', title: 'Smartwatch', price: 5499, img: 'https://picsum.photos/seed/p2/400/300' },
+      { id: 'prod-3', title: 'Portable Speaker', price: 1999, img: 'https://picsum.photos/seed/p3/400/300' },
+      { id: 'prod-4', title: 'Gaming Mouse', price: 799, img: 'https://picsum.photos/seed/p4/400/300' },
+      { id: 'prod-5', title: 'Mechanical Keyboard', price: 2499, img: 'https://picsum.photos/seed/p5/400/300' },
+      { id: 'prod-6', title: 'Laptop Stand', price: 899, img: 'https://picsum.photos/seed/p6/400/300' },
+      { id: 'prod-7', title: 'USB-C Charger', price: 499, img: 'https://picsum.photos/seed/p7/400/300' },
+      { id: 'prod-8', title: 'Noise Cancelling Earbuds', price: 3499, img: 'https://picsum.photos/seed/p8/400/300' },
+      { id: 'prod-9', title: 'Smart LED Bulb', price: 699, img: 'https://picsum.photos/seed/p9/400/300' },
+      { id: 'prod-10', title: 'Bluetooth Keyboard', price: 1899, img: 'https://picsum.photos/seed/p10/400/300' }
+    ];
+
+    /************* Utilities and state (localStorage) *************/
+    function getState(key, defaultVal){ try { return JSON.parse(localStorage.getItem(key)) || defaultVal } catch(e){ return defaultVal }}
+    function setState(key, val){ localStorage.setItem(key, JSON.stringify(val)) }
+
+    if(!getState('products')) setState('products', initialProducts)
+    if(!getState('reviews')) setState('reviews', [{user:'Guest',text:'Great prototype!'},])
+    if(!getState('wishlist')) setState('wishlist', [])
+    if(!getState('orders')) setState('orders', [])
+    if(!getState('users')) setState('users', [])
+
+    /* current user email stored if logged in */
+    let currentUser = localStorage.getItem('currentUser') || null
+
+    /************* Rendering *************/
+    function renderProducts(){
+      const list = document.getElementById('productList')
+      list.innerHTML = ''
+      const prods = getState('products')
+      prods.forEach(p => {
+        const el = document.createElement('div'); el.className = 'product'
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" />
+          <div style="padding:6px 0"><strong>${p.title}</strong></div>
+          <div class="small">₹ ${p.price}</div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button data-id="${p.id}" class="addWishlist">Add to Wishlist</button>
+            <button data-id="${p.id}" class="buyNow">Buy Now</button>
+          </div>
+        `
+        list.appendChild(el)
+      })
+    }
+
+    function renderLists(){
+      const wishlistEl = document.getElementById('wishlist')
+      const ordersEl = document.getElementById('orders')
+      const products = getState('products')
+      const wishlist = getState('wishlist')
+      const orders = getState('orders')
+
+      wishlistEl.innerHTML = wishlist.length ? wishlist.map(id => {
+        const p = products.find(x=>x.id===id)
+        return `<div>${p.title} <button data-id="${id}" class="removeWishlist">Remove</button></div>`
+      }).join('') : '<div class="small">No items in wishlist</div>'
+
+      ordersEl.innerHTML = orders.length ? orders.map(o => `<div>${o.title} — ${o.status}</div>`).join('') : '<div class="small">No orders yet</div>'
+    }
+
+    function renderReviews(){
+      const el = document.getElementById('reviewsList')
+      const reviews = getState('reviews')
+      el.innerHTML = reviews.map(r=>`<div style="border-bottom:1px dashed #eee;padding:6px 0"><strong>${r.user}</strong><div class="small">${r.text}</div></div>`).join('')
+    }
+
+    /************* Form Validation *************/
+    function validateEmail(email){
+      // strict enough for prototype: local@domain.tld
+      return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)
+    }
+    function validatePhone(phone){
+      return /^\d{10}$/.test(phone)
+    }
+    function validatePassword(pw){
+      return pw && pw.length >= 8
+    }
+
+    /************* Registration & Login *************/
+    document.getElementById('regForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim()
+      const email = document.getElementById('email').value.trim().toLowerCase()
+      const phone = document.getElementById('phone').value.trim()
+      const password = document.getElementById('password').value
+      const err = document.getElementById('regError'); err.textContent = ''
+
+      if(!name){err.textContent='Name is required'; return}
+      if(!validateEmail(email)){err.textContent='Enter a valid email'; return}
+      if(!validatePhone(phone)){err.textContent='Enter a 10-digit phone number'; return}
+      if(!validatePassword(password)){err.textContent='Password must be at least 8 characters'; return}
+
+      const users = getState('users')
+      if(users.some(u=>u.email===email)){err.textContent='Email already registered'}
+      else{
+        users.push({name,email,phone,password})
+        setState('users', users)
+        document.getElementById('regSuccess').textContent = 'Registration successful. You can now login.'
+        e.target.reset()
+      }
+    })
+
+    document.getElementById('loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase()
+      const pw = document.getElementById('loginPass').value
+      const users = getState('users')
+      const err = document.getElementById('loginError'); err.textContent = ''
+
+      const user = users.find(u=>u.email===email && u.password===pw)
+      if(!user){ err.textContent='Invalid credentials' }
+      else{ localStorage.setItem('currentUser', email); currentUser = email; document.getElementById('loginSuccess').textContent = 'Login successful'; updateAuthUI() }
+    })
+
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem('currentUser'); currentUser = null; updateAuthUI(); document.getElementById('loginSuccess').textContent='Logged out'
+    })
+
+    function updateAuthUI(){
+      const loggedIn = !!localStorage.getItem('currentUser')
+      document.getElementById('logoutBtn').style.display = loggedIn ? 'inline-block' : 'none'
+      document.getElementById('authLink').textContent = loggedIn ? 'My Account' : 'Register / Login'
+    }
+
+    document.getElementById('showLogin').addEventListener('click', ()=>{ window.scrollTo({top: document.getElementById('auth').offsetTop - 20, behavior:'smooth'}) })
+
+    /************* Product interactions *************/
+    document.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('addWishlist')){
+        const id = e.target.dataset.id
+        let list = getState('wishlist')
+        if(!list.includes(id)){
+          list.push(id); setState('wishlist', list); renderLists()
+        }
+      }
+      if(e.target.classList.contains('removeWishlist')){
+        const id = e.target.dataset.id
+        let list = getState('wishlist').filter(x=>x!==id); setState('wishlist', list); renderLists()
+      }
+      if(e.target.classList.contains('buyNow')){
+        const id = e.target.dataset.id
+        const p = getState('products').find(x=>x.id===id)
+        const orders = getState('orders')
+        const user = localStorage.getItem('currentUser') || 'Guest'
+        orders.push({id, title:p.title, status: 'Placed', buyer: user, at: new Date().toISOString()})
+        setState('orders', orders)
+        renderLists()
+        alert('Order placed: ' + p.title)
+      }
+    })
+
+    /************* Reviews/Comments *************/
+    document.getElementById('reviewForm').addEventListener('submit', (e)=>{
+      e.preventDefault()
+      const text = document.getElementById('reviewText').value.trim()
+      const user = localStorage.getItem('currentUser') || 'Guest'
+      if(!text){ document.getElementById('reviewError').textContent = 'Write something before submitting'; return }
+      const reviews = getState('reviews')
+      reviews.unshift({user,text,at:new Date().toISOString()})
+      setState('reviews', reviews)
+      document.getElementById('reviewText').value = ''
+      renderReviews()
+    })
+
+    /************* Customer Care & Reporting *************/
+    document.getElementById('careForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const type = document.getElementById('issueType').value
+      const desc = document.getElementById('issueDesc').value.trim()
+      if(!desc){ document.getElementById('careMsg').textContent = 'Please describe your issue'; document.getElementById('careMsg').style.color='red'; return }
+      // In a real app we'd send this to server; here we store as a 'report'
+      const reports = getState('reports') || []
+      reports.push({user: localStorage.getItem('currentUser') || 'Guest', type, desc, at: new Date().toISOString()})
+      setState('reports', reports)
+      document.getElementById('careMsg').textContent = 'Issue submitted. Our support will contact you.'
+      document.getElementById('issueDesc').value = ''
+      document.getElementById('careMsg').style.color='green'
+    })
+
+    document.getElementById('reportBtn').addEventListener('click', ()=>{
+      const id = document.getElementById('reportId').value.trim()
+      const reason = document.getElementById('reportReason').value.trim()
+      if(!id || !reason){ document.getElementById('reportMsg').textContent='Provide product id and reason'; document.getElementById('reportMsg').style.color='red'; return }
+      const reps = getState('reports') || []
+      reps.push({user: localStorage.getItem('currentUser')||'Guest', product:id, reason, at:new Date().toISOString()})
+      setState('reports', reps)
+      document.getElementById('reportMsg').textContent = 'Reported. Thank you.'
+      document.getElementById('reportId').value=''; document.getElementById('reportReason').value=''
+    })
+
+    /************* Init *************/
+    renderProducts(); renderLists(); renderReviews(); updateAuthUI()
+
+    // scroll to anchors smoothly
+    document.querySelectorAll('nav a').forEach(a=>{ a.addEventListener('click',(e)=>{ e.preventDefault(); const id = a.getAttribute('href').slice(1); const el = document.getElementById(id); if(el) window.scrollTo({top:el.offsetTop-10, behavior:'smooth'}) }) })
+  </script>
+</body>
+</html>
